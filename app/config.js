@@ -5,7 +5,7 @@
 export const config = {
   github: {
     clientId: 'Ov23lipzNNmxgiD7HaCR',
-    tokenUrl: '', // e.g. https://outloud-login.<your-account>.workers.dev/token
+    tokenUrl: 'https://outloud-login.clbogs.workers.dev/token',
     authorizeUrl: 'https://github.com/login/oauth/authorize',
     apiUrl: 'https://api.github.com',
     // Asked for at sign-in: write access to public repositories, and the GitHub Actions file
