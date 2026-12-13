@@ -9,6 +9,6 @@ compatibility_date = "2026-12-01"
 
 [vars]
 # The OAuth App's client ID (public, safe to commit).
-GITHUB_CLIENT_ID = ""
+GITHUB_CLIENT_ID = "Ov23lipzNNmxgiD7HaCR"
 # Where the app runs. Several addresses: separate with commas.
-ALLOWED_ORIGINS = ""
+ALLOWED_ORIGINS = "https://clblogat.github.io"

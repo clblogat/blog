@@ -4,7 +4,7 @@
 
 export const config = {
   github: {
-    clientId: '',
+    clientId: 'Ov23lipzNNmxgiD7HaCR',
     tokenUrl: '', // e.g. https://outloud-login.<your-account>.workers.dev/token
     authorizeUrl: 'https://github.com/login/oauth/authorize',
     apiUrl: 'https://api.github.com',
