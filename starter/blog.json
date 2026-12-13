@@ -1,0 +1,15 @@
+{
+  "title": "Thinking Out Loud",
+  "description": "Notes on writing, walking and learning in public.",
+  "intro": "Hi, I'm **Sam**. This is where I think out loud: half-finished ideas, things I learned, and notes I want to find again later.",
+  "author": "Sam Rivera",
+  "avatar": "images/avatar.svg",
+  "icon": "💭",
+  "language": "en",
+  "search": true,
+  "links": [
+    "https://github.com/your-name",
+    "https://mastodon.social/@your-name",
+    "you@example.com"
+  ]
+}

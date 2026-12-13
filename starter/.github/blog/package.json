@@ -1,0 +1,11 @@
+{
+  "name": "blog-builder",
+  "private": true,
+  "type": "module",
+  "description": "Builds this blog from Markdown posts and theme.html. Used by .github/workflows/build.yml.",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "marked": "^18.4.1",
+    "mustache": "^4.2.0"
+  }
+}

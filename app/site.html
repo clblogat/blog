@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your blog</title>
+  <link rel="stylesheet" href="./app.css">
+  <style>
+    body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+    .reader-bar { display: flex; align-items: center; gap: .8rem; padding: .45rem .9rem; background: #1f1d1a; color: #e9e5de; font-size: .85rem; }
+    .reader-bar .address { display: flex; align-items: center; gap: .45rem; flex: 1; min-width: 0; }
+    .reader-bar .address code { background: rgb(255 255 255 / .1); color: #fff; padding: .2rem .55rem; border-radius: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .reader-bar .note { color: #a8a196; white-space: nowrap; }
+    .reader-bar a { color: #fff; }
+    .reader-bar button { border: 0; background: none; color: #a8a196; font-size: 1.1rem; cursor: pointer; padding: 0 .2rem; }
+    .reader-bar.publishing .note::before { content: "● "; color: #eab308; }
+    #frames { flex: 1; display: grid; min-height: 0; }
+    @media (max-width: 700px) { .reader-bar .note { display: none; } }
+  </style>
+  <script type="importmap">
+    { "imports": { "mustache": "../vendor/mustache.mjs", "marked": "../vendor/marked.esm.js" } }
+  </script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <div class="reader-bar" id="bar">
+    <span class="address"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><code id="address"></code></span>
+    <span class="note" id="note">What your readers see</span>
+    <a href="./index.html#/posts">Back to Out Loud</a>
+    <button type="button" id="hide" title="Hide this bar" aria-label="Hide this bar">×</button>
+  </div>
+  <div id="frames"></div>
+</body>
+</html>

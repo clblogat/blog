@@ -1,0 +1,327 @@
+<!--
+THEME FILE: this one file controls how the whole blog looks.
+Posts and settings live in other files, so nothing here can lose them.
+
+HOW IT WORKS
+  Everything outside the <template> tags (<link>, <style>, <script>) goes
+  into the <head> of every page. The blog builder writes <html>, <head>,
+  page titles, link previews, the RSS feed and the search engine itself.
+  Templates only describe what goes inside <body>, in Mustache:
+    {{name}}               insert text
+    {{{name}}}             insert HTML (only content, body, intro, icon, search)
+    {{#list}} ... {{/list}}  repeat for each item, or show only if set
+    {{^name}} ... {{/name}}  show only if empty or missing
+
+TEMPLATES (keep this order)
+  layout     optional  frame around every page; must contain {{{body}}}
+  home       REQUIRED  the front page
+  post       REQUIRED  one blog post; must contain {{{content}}}
+  page       optional  pages like About (if missing, post is used)
+  tag        optional  all posts with one tag (if missing, home is used)
+  not-found  optional  the "page not found" page
+  <body> gets class is-home, is-post, is-page, is-tag or is-not-found.
+
+AVAILABLE EVERYWHERE
+  blog.title  blog.description  blog.author  blog.year (current year)
+  blog.url (home page)  blog.feed_url (RSS)  blog.avatar (photo, may be empty)
+  {{{blog.intro}}}  short intro by the author, as HTML (may be empty)
+  {{{search}}}      ready-made search box (empty if switched off); style
+                    .search .search-input .search-results .search-result .search-empty
+  blog.nav    list of: label url current      (current = true on that page)
+  blog.links  list of: label url platform {{{icon}}}   (icon = SVG, class "icon")
+  blog.tags   list of: name url count
+  is_home  is_post  is_page  is_tag  is_not_found   (true on that kind of page)
+
+A POST (inside {{#posts}}...{{/posts}}, and directly in the post template)
+  title  url  date ("December 13, 2026")  date_iso ("2026-12-13")
+  excerpt (plain text)  reading_time (minutes)  cover (image URL, may be empty)
+  cover_alt  {{{content}}}  tags (list of: name url count)
+  newer, older (post page only: title url of the neighbouring posts, may be empty)
+
+HOME AND TAG PAGES
+  posts   list of posts, newest first
+  years   list of: year posts     (for archive-style lists)
+  tag     tag pages only: name url count
+
+A PAGE (About etc.)   title  url  cover  cover_alt  {{{content}}}
+LAYOUT                {{{body}}} = the page; all values of that page work too
+
+STYLING THE POST TEXT
+  {{{content}}} is plain HTML from Markdown: h2 h3 h4 p a strong em ul ol li
+  blockquote img pre code table th td hr. Wrap it in <div class="content">
+  and style those tags inside .content.
+
+QUICK SETTINGS
+  The first :root { } block in <style> holds the theme's colors and fonts.
+  Each variable with a /* Label */ comment becomes a control in the blog app.
+
+RULES
+  - Keep this comment, the Quick settings block, {{{content}}} and {{{body}}}.
+  - URLs are ready to use: write href="{{url}}", never build URLs yourself.
+  - No <html>, <head> or <body> tags: the builder adds them.
+  - Fonts: system fonts, or fonts.bunny.net (privacy-friendly).
+  - Must work on phones. Dark mode: @media (prefers-color-scheme: dark).
+-->
+
+<style>
+  /* Quick settings: each labelled variable becomes a control in the blog app */
+  :root {
+    --background: #f3f2ec;    /* Background */
+    --paper: #ffffff;         /* Note paper */
+    --grid: #e4e2d8;          /* Grid lines */
+    --text: #1f2421;          /* Text */
+    --muted: #6b716a;         /* Dates and small text */
+    --accent: #1d7a54;        /* Links */
+    --marker: #fbe385;        /* Tag highlight */
+    --font-text: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;  /* Text font */
+    --font-mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;  /* Note font */
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --background: #121412;
+      --paper: #1b1e1b;
+      --grid: #1f241f;
+      --text: #e1e6de;
+      --muted: #8f978d;
+      --accent: #7fd1a6;
+      --marker: #4d4519;
+    }
+  }
+
+  /* 1. Base ------------------------------------------------------------ */
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    color: var(--text);
+    font: 1.0625rem/1.65 var(--font-text);
+    background-color: var(--background);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  a { color: var(--accent); text-underline-offset: 0.2em; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+  .icon { width: 1.15rem; height: 1.15rem; display: block; }
+  .mono { font-family: var(--font-mono); }
+
+  /* 2. Layout: sidebar + stream ---------------------------------------- */
+  .shell {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 42rem);
+    justify-content: center;
+    gap: 3.5rem;
+    padding: 3.5rem 1.5rem;
+  }
+  .site-header { position: sticky; top: 3.5rem; align-self: start; font-size: 0.95rem; }
+  .avatar { width: 4.5rem; height: 4.5rem; border-radius: 14px; object-fit: cover; display: block; margin-bottom: 1rem; }
+  .site-title { color: var(--text); font-weight: 750; font-size: 1.3rem; line-height: 1.2; text-decoration: none; }
+  .intro { color: var(--muted); font-size: 0.92rem; margin: 0.6rem 0 1.4rem; }
+  .intro p { margin: 0 0 0.5rem; }
+  .intro strong { color: var(--text); }
+  .site-nav { display: grid; gap: 0.2rem; margin: 1.4rem 0; font-family: var(--font-mono); font-size: 0.88rem; }
+  .site-nav a { color: var(--text); text-decoration: none; }
+  .site-nav a::before { content: "→ "; color: var(--muted); }
+  .site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--accent); }
+  .links { display: flex; gap: 0.5rem; margin: 1.4rem 0 0.75rem; }
+  .links a {
+    display: grid; place-items: center;
+    width: 2.1rem; height: 2.1rem;
+    border: 1px solid var(--grid); border-radius: 8px;
+    background: var(--paper); color: var(--muted);
+  }
+  .links a:hover { color: var(--accent); border-color: var(--accent); }
+  .site-footer { color: var(--muted); font: 0.75rem/1.5 var(--font-mono); }
+  .site-footer a { color: inherit; }
+
+  /* Search: a full-width field in the sidebar, results right below it */
+  .search-input {
+    width: 100%;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid var(--grid);
+    border-radius: 8px;
+    background: var(--paper);
+    color: var(--text);
+    font: 0.85rem var(--font-mono);
+  }
+  .search-input:focus { border-color: var(--accent); outline: none; }
+  .search-input::placeholder { color: var(--muted); }
+  .search-results {
+    margin: 0.5rem 0 0;
+    padding: 0.35rem;
+    list-style: none;
+    border: 1px solid var(--grid);
+    border-radius: 8px;
+    background: var(--paper);
+    font-size: 0.88rem;
+  }
+  .search-result, .search-empty { padding: 0.4rem 0.5rem; border-radius: 5px; line-height: 1.35; }
+  .search-result:focus-within, .search-result:hover { background: var(--background); }
+  .search-result a { color: var(--text); text-decoration: none; font-weight: 600; }
+  .search-result time { display: block; color: var(--muted); font: 0.72rem var(--font-mono); }
+  .search-empty { color: var(--muted); }
+
+  /* 3. Notes (home, tag pages and single posts) -------------------------- */
+  .note {
+    margin-bottom: 1.75rem;
+    padding: 1.75rem 2rem 1.5rem;
+    background: var(--paper);
+    border: 1px solid var(--grid);
+    border-radius: 12px;
+    box-shadow: 0 1px 0 var(--grid), 0 10px 30px -18px rgb(0 0 0 / 0.25);
+  }
+  .post-meta { margin: 0 0 0.6rem; color: var(--muted); font: 0.78rem var(--font-mono); letter-spacing: 0.02em; }
+  .note h1, .note h2.note-title { margin: 0 0 1rem; font-size: 1.45rem; line-height: 1.25; letter-spacing: -0.01em; }
+  .note h1 { font-size: 1.9rem; }
+  .note-title a { color: var(--text); text-decoration: none; }
+  .note-title a:hover { color: var(--accent); }
+  .post-cover { display: block; width: 100%; margin: 0 0 1.25rem; border-radius: 8px; }
+  .post-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+  .post-tags:not(:has(a)) { display: none; }
+  .post-tags a {
+    padding: 0.1rem 0.45rem;
+    border-radius: 4px;
+    background: var(--marker);
+    color: var(--text);
+    font: 0.78rem var(--font-mono);
+    text-decoration: none;
+  }
+  .post-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .post-nav a {
+    padding: 0.9rem 1.1rem;
+    background: var(--paper);
+    border: 1px solid var(--grid);
+    border-radius: 10px;
+    color: var(--text);
+    line-height: 1.35;
+    text-decoration: none;
+  }
+  .post-nav a:hover { border-color: var(--accent); }
+  .post-nav small { display: block; color: var(--muted); font: 0.75rem var(--font-mono); margin-bottom: 0.2rem; }
+  .post-nav .older { grid-column: 2; text-align: right; }
+  .tag-header { margin: 0 0 1.25rem; font-family: var(--font-mono); color: var(--muted); }
+  .tag-header h1 { display: inline; margin: 0; color: var(--text); font-size: 1.3rem; }
+  .tag-header h1 span { background: var(--marker); padding: 0 0.3rem; border-radius: 4px; }
+
+  /* 4. Content: the post text from Markdown ----------------------------- */
+  .content > :first-child { margin-top: 0; }
+  .content > :last-child { margin-bottom: 0; }
+  .content p, .content ul, .content ol, .content blockquote, .content pre, .content table { margin: 0 0 1.1rem; }
+  .content h2, .content h3, .content h4 { margin: 2rem 0 0.6rem; line-height: 1.3; }
+  .content h2 { font-size: 1.25rem; }
+  .content h3 { font-size: 1.08rem; }
+  .content h4 { font: 600 0.85rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+  .content ul, .content ol { padding-left: 1.3rem; }
+  .content li::marker { color: var(--muted); }
+  .content blockquote {
+    margin-inline: 0;
+    padding: 0.75rem 1rem;
+    border-left: 4px solid var(--marker);
+    background: var(--background);
+    border-radius: 0 8px 8px 0;
+  }
+  .content blockquote p:last-child { margin-bottom: 0; }
+  .content img { display: block; border-radius: 8px; margin: 1.5rem 0; }
+  .content code { font: 0.86em var(--font-mono); background: var(--background); padding: 0.1em 0.35em; border-radius: 4px; }
+  .content pre { overflow-x: auto; padding: 1rem 1.2rem; background: var(--background); border: 1px solid var(--grid); border-radius: 8px; line-height: 1.5; }
+  .content pre code { background: none; padding: 0; }
+  .content table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+  .content th, .content td { padding: 0.45rem 0.6rem; border: 1px solid var(--grid); text-align: left; }
+  .content th { background: var(--background); font: 600 0.8rem var(--font-mono); }
+  .content hr { border: 0; border-top: 1px dashed var(--muted); margin: 2rem 0; opacity: 0.6; }
+
+  /* 5. Not found -------------------------------------------------------- */
+  .not-found .big { font: 700 3.5rem/1 var(--font-mono); color: var(--accent); margin: 0 0 1rem; }
+
+  /* 6. Phones: the sidebar becomes a header ------------------------------ */
+  @media (max-width: 56rem) {
+    .shell { grid-template-columns: minmax(0, 42rem); gap: 2rem; padding: 1.5rem 1rem; }
+    .site-header { position: static; }
+    .site-header .top { display: flex; align-items: center; gap: 0.9rem; }
+    .avatar { width: 3rem; height: 3rem; margin: 0; border-radius: 10px; }
+    .site-nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin: 1rem 0; }
+    .note { padding: 1.25rem 1.2rem; }
+  }
+</style>
+
+<template id="layout">
+  <div class="shell">
+    <header class="site-header">
+      <div class="top">
+        {{#blog.avatar}}<img class="avatar" src="{{blog.avatar}}" alt="">{{/blog.avatar}}
+        <a class="site-title" href="{{blog.url}}">{{blog.title}}</a>
+      </div>
+      <div class="intro">{{{blog.intro}}}{{^blog.intro}}<p>{{blog.description}}</p>{{/blog.intro}}</div>
+      {{{search}}}
+      <nav class="site-nav" aria-label="Menu">
+        <a href="{{blog.url}}"{{#is_home}} aria-current="page"{{/is_home}}>All notes</a>
+        {{#blog.nav}}<a href="{{url}}"{{#current}} aria-current="page"{{/current}}>{{label}}</a>{{/blog.nav}}
+      </nav>
+      <nav class="links" aria-label="Elsewhere">
+        {{#blog.links}}<a href="{{url}}" rel="me" title="{{label}}" aria-label="{{label}}">{{{icon}}}</a>{{/blog.links}}
+      </nav>
+      <footer class="site-footer">© {{blog.year}} {{blog.author}} · <a href="{{blog.feed_url}}">RSS</a></footer>
+    </header>
+    <main class="site-main">
+      {{{body}}}
+    </main>
+  </div>
+</template>
+
+<template id="home">
+  {{#posts}}
+  <article class="note">
+    <p class="post-meta"><time datetime="{{date_iso}}">{{date_iso}}</time> · {{reading_time}} min</p>
+    <h2 class="note-title"><a href="{{url}}">{{title}}</a></h2>
+    {{#cover}}<img class="post-cover" src="{{cover}}" alt="{{cover_alt}}" loading="lazy">{{/cover}}
+    <div class="content">{{{content}}}</div>
+    <ul class="post-tags">{{#tags}}<li><a href="{{url}}">#{{name}}</a></li>{{/tags}}</ul>
+  </article>
+  {{/posts}}
+</template>
+
+<template id="post">
+  <article class="note">
+    <p class="post-meta"><time datetime="{{date_iso}}">{{date}}</time> · {{reading_time}} min read</p>
+    <h1>{{title}}</h1>
+    {{#cover}}<img class="post-cover" src="{{cover}}" alt="{{cover_alt}}">{{/cover}}
+    <div class="content">{{{content}}}</div>
+    <ul class="post-tags">{{#tags}}<li><a href="{{url}}">#{{name}}</a></li>{{/tags}}</ul>
+  </article>
+  <nav class="post-nav" aria-label="More notes">
+    {{#newer}}<a class="newer" href="{{url}}"><small>← newer</small>{{title}}</a>{{/newer}}
+    {{#older}}<a class="older" href="{{url}}"><small>older →</small>{{title}}</a>{{/older}}
+  </nav>
+</template>
+
+<template id="page">
+  <article class="note">
+    <h1>{{title}}</h1>
+    {{#cover}}<img class="post-cover" src="{{cover}}" alt="{{cover_alt}}">{{/cover}}
+    <div class="content">{{{content}}}</div>
+  </article>
+</template>
+
+<template id="tag">
+  <header class="tag-header">
+    <h1>Notes tagged <span>#{{tag.name}}</span></h1> · {{tag.count}}
+  </header>
+  {{#posts}}
+  <article class="note">
+    <p class="post-meta"><time datetime="{{date_iso}}">{{date_iso}}</time> · {{reading_time}} min</p>
+    <h2 class="note-title"><a href="{{url}}">{{title}}</a></h2>
+    <div class="content">{{{content}}}</div>
+    <ul class="post-tags">{{#tags}}<li><a href="{{url}}">#{{name}}</a></li>{{/tags}}</ul>
+  </article>
+  {{/posts}}
+</template>
+
+<template id="not-found">
+  <article class="note not-found">
+    <p class="big">404</p>
+    <h1>This page isn't in the notebook</h1>
+    <p>Maybe it moved. Try the search on the left, or go back to <a href="{{blog.url}}">all notes</a>.</p>
+  </article>
+</template>

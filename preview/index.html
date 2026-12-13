@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Theme playground · Out Loud</title>
+  <link rel="stylesheet" href="./preview.css">
+  <script type="importmap">
+    { "imports": { "mustache": "../vendor/mustache.mjs", "marked": "../vendor/marked.esm.js" } }
+  </script>
+  <script type="module" src="./preview.js"></script>
+</head>
+<body>
+  <aside class="panel">
+    <header>
+      <h1>Theme playground</h1>
+      <p>Try a theme on sample posts before it goes on your blog. Nothing here is published.</p>
+    </header>
+
+    <section>
+      <h2>1. Pick a theme</h2>
+      <div class="theme-buttons" id="starter-themes"></div>
+      <details id="own-theme">
+        <summary>Use your own theme.html</summary>
+        <label class="drop" id="drop">
+          <input type="file" id="file" accept=".html,text/html">
+          Drop theme.html here, or click to choose
+        </label>
+        <textarea id="paste" rows="5" placeholder="…or paste the theme your AI gave you"></textarea>
+        <button id="apply-paste" type="button">Use pasted theme</button>
+      </details>
+    </section>
+
+    <section>
+      <h2>2. Check it</h2>
+      <div id="problems" class="problems" aria-live="polite"></div>
+      <button id="copy-problems" type="button" hidden>Copy problems for your AI</button>
+    </section>
+
+    <section id="settings-section">
+      <h2>3. Quick settings</h2>
+      <div id="settings" class="settings"></div>
+      <button id="download" type="button">Download theme.html</button>
+    </section>
+
+    <section>
+      <h2>4. Ask your AI for a new design</h2>
+      <div class="segmented" role="radiogroup" aria-label="Prompt type">
+        <label><input type="radio" name="mode" value="new" checked> New theme</label>
+        <label><input type="radio" name="mode" value="change"> Change this one</label>
+      </div>
+      <textarea id="wish" rows="3" placeholder="I want it to feel like… (e.g. a cozy handwritten notebook, warm colors)"></textarea>
+      <button id="copy-prompt" type="button" class="primary">Copy prompt for your AI</button>
+      <p class="hint">Paste it into ChatGPT, Claude, Gemini or any chat AI. Then paste its answer above under “Use your own theme.html”.</p>
+    </section>
+  </aside>
+
+  <main class="stage">
+    <div class="toolbar">
+      <nav class="pages" id="pages" aria-label="Page kind">
+        <button type="button" data-kind="home" aria-pressed="true">Home</button>
+        <button type="button" data-kind="post">Post</button>
+        <button type="button" data-kind="page">Page</button>
+        <button type="button" data-kind="tag">Tag</button>
+        <button type="button" data-kind="not-found">404</button>
+      </nav>
+      <div class="widths" aria-label="Screen size">
+        <button type="button" data-width="390">Phone</button>
+        <button type="button" data-width="" aria-pressed="true">Desktop</button>
+      </div>
+    </div>
+    <div class="frame-wrap" id="frame-wrap"></div>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+</body>
+</html>

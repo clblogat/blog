@@ -1,0 +1,18 @@
+{
+  "name": "outloud",
+  "private": true,
+  "type": "module",
+  "description": "Easy personal blogs on GitHub Pages: Markdown posts plus one theme file.",
+  "scripts": {
+    "test": "node --test --test-reporter=spec test/*.test.js",
+    "sync": "node scripts/sync.mjs",
+    "build:starter": "node starter/.github/blog/build.mjs --out .out/site",
+    "preview": "node scripts/serve.mjs . 4321",
+    "serve": "node scripts/serve.mjs",
+    "dev:github": "node scripts/fake-github.mjs 4400"
+  },
+  "devDependencies": {
+    "marked": "^18.4.1",
+    "mustache": "^4.2.0"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "config": {
+    "title": "Thinking Out Loud",
+    "description": "Notes on writing, walking and learning in public.",
+    "intro": "Hi, I'm **Sam**. This is where I think out loud: half-finished ideas, things I learned, and notes I want to find again later.",
+    "author": "Sam Rivera",
+    "avatar": "images/avatar.svg",
+    "icon": "💭",
+    "language": "en",
+    "search": true,
+    "links": [
+      "https://github.com/your-name",
+      "https://mastodon.social/@your-name",
+      "you@example.com"
+    ]
+  },
+  "posts": [
+    {
+      "path": "posts/2025-12-30-a-year-of-notes.md",
+      "source": "---\ntitle: A year of notes\ndate: 2025-12-30\ntags: [notes, writing]\ncover: images/field.svg\ncover_alt: Rolling green hills under a pale sun\n---\n\nLooking back at this year's notebook: about two hundred entries, most of them a few lines long, a dozen that grew into something bigger.\n\nThe most useful habit was ending each note with one open question. Half of next year's posts are probably answers to those questions.\n"
+    },
+    {
+      "path": "posts/2026-10-02-the-quiet-joy-of-walking-the-same-route-every-morning.md",
+      "source": "---\ntitle: The quiet joy of walking the same route every single morning for a whole year\ndate: 2026-10-02\n---\n\nA year ago I started walking the same loop every morning: down to the river, along the old rail bridge, and back up the hill. Same route, every day, in every kind of weather.\n\nI expected to get bored. Instead the repetition made small changes visible: the week the swifts left, the morning the river froze at the edges, the bakery that changed its opening hours. When nothing else changes, everything else stands out.\n\nThe walk has become the place where most of these posts start.\n"
+    },
+    {
+      "path": "posts/2026-11-15-why-i-write-in-public.md",
+      "source": "---\ntitle: Why I write in public\ndate: 2026-11-15\ntags: [writing, thinking]\ncover: images/paper.svg\ncover_alt: Lined paper with a red margin line and two hand-drawn waves\n---\n\nFor years my notes lived in folders nobody read, including me. Writing for an audience, even an imaginary one, changed how I think.\n\n## Writing is thinking\n\nWhen I write for myself, I skip the hard parts. A half-sentence is enough to remind me of what I meant. When I write for someone else, the half-sentence has to become a whole argument, and that is usually where I notice I don't understand it yet.\n\n## Small audiences are fine\n\nMost posts here will be read by a handful of people. That's fine. The point is not reach; it's having a public notebook that makes me finish my thoughts. Occasionally, someone writes back, and those conversations are the best part.\n\n## Lowering the bar\n\nThe rule I try to follow: if it took me more than an hour to figure out, it deserves a post. If it made me laugh, it deserves a note.\n"
+    },
+    {
+      "path": "posts/2026-11-28-a-short-note.md",
+      "source": "---\ntitle: A short note on short notes\ndate: 2026-11-28\ntags: [notes]\n---\n\nNot every post needs to be an essay. Some of my favorite blogs are mostly two-paragraph notes: one thing noticed, one thing learned. Short posts lower the bar enough that writing actually happens.\n"
+    },
+    {
+      "path": "posts/2026-12-06-formatting-test.md",
+      "source": "---\ntitle: Formatting test\ndate: 2026-12-06\ntags: [meta, help]\ndescription: Every kind of Markdown formatting in one post, so a theme can be checked at a glance.\n---\n\nThis post uses every element a theme needs to style. Paragraphs can contain **bold text**, *italic text*, ~~struck-out text~~, `inline code` and [links to other sites](https://example.com).\n\n## A second-level heading\n\nHeadings structure longer posts. The post title is the only first-level heading, so posts start at level two.\n\n### A third-level heading\n\n#### A fourth-level heading\n\nShort lists:\n\n- Writing something small every week\n- Linking to things worth reading\n  - Nested items work too\n- Keeping notes findable\n\nNumbered lists:\n\n1. Write the post\n2. Read it once out loud\n3. Publish it\n\n> A quote stands out from the text around it. It is good for things other people said, or for one sentence you want readers to remember.\n\nA code block:\n\n```js\nfunction greet(name) {\n  return `Hello, ${name}!`;\n}\n```\n\nA table:\n\n| Habit        | How often | Since |\n|--------------|-----------|-------|\n| Writing      | Weekly    | 2024  |\n| Walking      | Daily     | 2021  |\n| Reading      | Daily     | ever  |\n\nA picture:\n\n![Lined paper with two hand-drawn waves](images/paper.svg)\n\n---\n\nThat line above is a horizontal rule. And that is everything.\n"
+    },
+    {
+      "path": "posts/2026-12-10-hello-out-loud.md",
+      "source": "---\ntitle: Hello, out loud\ndate: 2026-12-10\ntags: [meta]\ncover: images/dawn.svg\ncover_alt: A sunrise over dark hills, drawn in soft colors\n---\n\nThis is the first post on this blog, and it is also a small manual. Every post is one Markdown file in the `posts` folder. Publishing means saving the file; a few seconds later the page is online.\n\nWriting in public doesn't need a plan. It needs a place that is easy enough that you actually use it. That is what this blog tries to be.\n\n## How a post works\n\nAt the top of each file there is a short block with the title, the date and, if you like, a few tags. Everything below it is the post. You can write **bold**, *italic*, lists, quotes and links, and add pictures from the `images` folder.\n\nIf you want to see every kind of formatting at once, look at the [formatting test](2026-12-06-formatting-test.md).\n\n## How it looks\n\nThe whole design lives in one file, `theme.html`. You can pick another starter theme, change colors and fonts, or ask your favorite chat AI to design something completely new. Your posts never change when the design does.\n"
+    }
+  ],
+  "pages": [
+    {
+      "path": "pages/about.md",
+      "source": "---\ntitle: About\norder: 1\n---\n\nHi, I'm Sam. I write about writing, walking and learning things slowly.\n\nThis blog is a public notebook. Posts are short and often unfinished, on purpose. If something here makes you think of something, I'd love to hear about it: my links are at the bottom of every page.\n\nThis blog is made of plain Markdown files in a GitHub repository. It keeps working without any service, and I can take it anywhere.\n"
+    },
+    {
+      "path": "pages/now.md",
+      "source": "---\ntitle: Now\norder: 2\n---\n\nWhat I'm focused on at the moment:\n\n- Writing one post a week, however short\n- Reading about how cities change their streets\n- Learning to draw maps by hand\n\n*This is a [now page](https://nownownow.com/about). It was last updated in December 2026.*\n"
+    }
+  ],
+  "images": [
+    "avatar.svg",
+    "dawn.svg",
+    "field.svg",
+    "paper.svg"
+  ],
+  "themes": [
+    "magazine",
+    "notebook",
+    "paper"
+  ]
+}

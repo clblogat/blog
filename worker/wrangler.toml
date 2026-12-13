@@ -1,0 +1,14 @@
+# Cloudflare Workers settings for the token exchange (free plan is plenty).
+# Deploy:   npx wrangler deploy
+# Secret:   npx wrangler secret put GITHUB_CLIENT_SECRET
+# See docs/GITHUB_SETUP.md for the whole one-time setup.
+
+name = "outloud-login"
+main = "token-exchange.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# The OAuth App's client ID (public, safe to commit).
+GITHUB_CLIENT_ID = ""
+# Where the app runs. Several addresses: separate with commas.
+ALLOWED_ORIGINS = ""
